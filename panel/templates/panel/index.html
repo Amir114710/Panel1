@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block title %}
+خانه
+{% endblock %}
+{% block content %}
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+<!-- Content Header (Page header) -->
+<div class="content-header">
+    <div class="container-fluid">
+    <div class="row mb-2">
+        <div class="col-sm-6">
+        <h1 class="m-0 text-dark">داشبورد</h1>
+        </div><!-- /.col -->
+        <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-left">
+            <li class="breadcrumb-item"><a href="{% url 'account:logout' %}">خروج از پنل</a></li>
+        </ol>
+        </div><!-- /.col -->
+    </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+
+<!-- Main content -->
+<div class="content">
+    <div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- /.card -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">محصولات ها</h3>
+                        <a class="btn btn-app" href="{% url 'panel:buy_list' %}">
+                            <i class="fa fa-inbox"></i> دیدن سبد
+                        </a>
+                        <br>
+                        <div class="card-tools">
+                        <br>
+                            <a class="btn btn-app" href="">
+                            کیف پول <br>
+                            {{all_price}}</a>
+                        <br>
+                        </div>
+                        
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body table-responsive p-0">
+                        <table class="table table-hover">
+                        <tr>
+                            <th>نام کالا</th>
+                            <th>تعداد کل</th>
+                            <th>دسته بندی</th>
+                            <th>تعداد برای کارمندها</th>
+                            <th>تعداد برای کاربر اصلی</th>
+                            <th>تعداد</th>
+                            <th>قیمت</th>
+                            
+                            <th>خرید</th>
+                        </tr>
+                        {% for book in products %}
+                        <form action="{% url 'panel:buy' book.pk %}">
+                            <tr>
+                            <td>{{book.title}}</td>
+                            <td>{{book.count}}</td>
+                            <td>
+                                {% for cate in book.category.all %}
+                                {{cate.title}}
+                                {% endfor %}
+                            </td>
+                            <td>{{book.count_staff}}</td>
+                            <td>{{book.count_superuser}}</td>
+                            <td><input type="number" name="count">
+                            </td>
+                            <td>{{book.price}}</td>
+                            <td>
+                                <a href="">
+                                    <button type="submit" class="btn btn-block btn-outline-warning btn-sm">خرید</button>
+                                </a>
+                            </td>
+                        </tr>
+                        </form>
+                        {% endfor %}
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                    </div>
+                </div>
+            </div><!-- /.row -->
+            <!-- /.card -->
+        </div>
+    </div>
+    <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</div>
+<div class="content">
+    <div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- /.card -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">خرید ها</h3>                        
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body table-responsive p-0">
+                        <table class="table table-hover">
+                        <tr>
+                            <th>فروشنده</th>
+                            <th>خریدار</th>
+                            <th>قیمت کل</th>
+                            <th>تاریخ خرید</th>
+                            <th>جزییات</th>
+                        </tr>
+                        {% for book in checkouts %}
+                        <tr>
+                        <td>{{book.user.username}}</td>
+                        <td>{{book.full_name}}</td>
+                        <td>{{book.price}}</td>
+                        <td>{{book.created}}</td>
+                        <td>
+                            <a href="{% url 'panel:checkout_detail' book.pk %}">
+                                <button type="button" class="btn btn-block btn-outline-warning btn-sm">جزییات</button>
+                            </a>
+                        </td>
+                    </tr>
+                        {% endfor %}
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                    </div>
+                </div>
+            </div><!-- /.row -->
+            <!-- /.card -->
+        </div>
+    </div>
+    <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</div>
+<!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+{% endblock %}
